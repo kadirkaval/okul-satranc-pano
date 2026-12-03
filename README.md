@@ -53,6 +53,7 @@ Hazır şablon e-tablonuz (`kadirkvl@gmail.com` hesabında):
 | `BilgiKartlari` | Açılışlar, taktikler ve sözler (`FEN` hücresi doluysa tahta diyagramı da çizilir) |
 | `DersProgrami` | Okul ders başlangıç ve bitiş saatleri (`SS:DD`) |
 | `Duyurular` | Ana sahne duyuru slaytı ve alt kayan yazı bandı |
+| `BulmacaCozuculeri` | Günün bulmacasını doğru çözen öğrenciler (`Ogrenci`, `Sinif`, `Bulmaca`, `Tarih`) — panoda "Bulmacayı Bilenler" slaytında ilan edilir |
 | `OgrenciListesi` | Satranç kulübü / egzersiz öğrenci referans listesi |
 
 ### İpucu: Yeni Bulmaca FEN Kodu Nasıl Alınır?

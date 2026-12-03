@@ -237,6 +237,12 @@
       border-color: rgba(168, 85, 247, 0.45);
     }
 
+    .slide-badge.solvers {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
     .stage-title {
       font-size: clamp(1.1rem, 1.7vw, 1.85rem);
       font-weight: 800;
@@ -469,6 +475,20 @@
       flex-shrink: 0;
     }
 
+    .puzzle-submit-note {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      border-radius: 10px;
+      padding: clamp(8px, 1.1vh, 12px) 14px;
+      font-size: clamp(0.84rem, 1vw, 1.02rem);
+      line-height: 1.38;
+      color: #dbeafe;
+    }
+
+    .puzzle-submit-note strong {
+      color: var(--gold-light);
+    }
+
     /* ================= LEADERBOARD SLIDE ================= */
     .table-wrap {
       width: 100%;
@@ -645,6 +665,140 @@
       color: #ffffff;
     }
 
+    /* ================= SOLVERS (BULMACAYI BİLENLER) SLIDE ================= */
+    .solvers-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.5vh, 16px);
+    }
+
+    .solvers-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+      gap: clamp(8px, 1.3vh, 14px);
+    }
+
+    .solver-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: clamp(10px, 1.5vh, 16px) 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .solver-medal {
+      width: clamp(34px, 4.6vh, 44px);
+      height: clamp(34px, 4.6vh, 44px);
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+      flex-shrink: 0;
+    }
+
+    .solver-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .solver-name {
+      font-size: clamp(1rem, 1.3vw, 1.4rem);
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .solver-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+      color: #cbd5e1;
+    }
+
+    .solvers-empty {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(10px, 1.6vh, 18px);
+      padding: 12px 24px;
+    }
+
+    .solvers-empty-icon {
+      width: clamp(58px, 8.5vh, 76px);
+      height: clamp(58px, 8.5vh, 76px);
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+    }
+
+    .solvers-empty-title {
+      font-size: clamp(1.3rem, 2.05vw, 2.2rem);
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .solvers-empty-desc {
+      max-width: 88%;
+      font-size: clamp(1rem, 1.35vw, 1.45rem);
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .solvers-email-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: clamp(9px, 1.3vh, 13px) 22px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      color: #ffffff;
+      font-size: clamp(1rem, 1.35vw, 1.45rem);
+      font-weight: 800;
+    }
+
+    .solvers-footer {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: clamp(9px, 1.3vh, 14px) 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: clamp(0.86rem, 1.05vw, 1.1rem);
+      color: #e2e8f0;
+    }
+
+    .solvers-footer strong {
+      color: var(--gold-light);
+    }
+
     /* ================= INFO / OPENING SLIDE ================= */
     .info-quote-wrap {
       max-width: 90%;
@@ -818,8 +972,16 @@
     }
 
     .club-meta-row strong {
-      font-size: clamp(0.95rem, 1.15vw, 1.2rem);
+      font-size: clamp(0.9rem, 1.08vw, 1.15rem);
       color: #f8fafc;
+      line-height: 1.3;
+    }
+
+    .club-meta-sub {
+      font-size: clamp(0.74rem, 0.85vw, 0.86rem);
+      color: #93c5fd;
+      line-height: 1.3;
+      margin-top: 2px;
     }
 
     /* ================= BOTTOM TICKER ================= */
@@ -966,7 +1128,12 @@
               <strong id="kulup-saatleri">—</strong>
             </div>
             <div class="club-meta-row">
-              <span>Kulüp Sorumlusu</span>
+              <span>Öğrenci Kulüp Sorumluları</span>
+              <strong id="ogrenci-sorumlulari">Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)</strong>
+              <small class="club-meta-sub">Katılmak için Lichess hesabı açıp bilgilerinizi iletin</small>
+            </div>
+            <div class="club-meta-row">
+              <span>Kulüp Öğretmeni</span>
               <strong id="kulup-sorumlusu">—</strong>
             </div>
           </div>
@@ -998,9 +1165,12 @@
         BolumImza: "Bilişim Teknolojileri Bölümü",
         Hazirlayan: "Kadir KAVAL",
         KulupSorumlusu: "Kadir KAVAL",
-        HaftalikTurnuvaSaatleri: "Çarşamba 15:10 - 16:30 (Satranç Odası)",
+        OgrenciSorumlulari: "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)",
+        BulmacaEposta: "964614@meb.k12.tr",
+        BulmacayiBilenler: "",
+        HaftalikTurnuvaSaatleri: "Cumartesi 20:00 - 21:30 (Online)",
         TurnuvaAdi: "Makif Seviye Turnuvası",
-        TurnuvaTarihi: "2026-12-25 10:00",
+        YeniTurnuvaTarihi: "2026-12-25 10:00",
         HaftaninSampiyonu: "Eymen ULUTÜRK (12-ATP)",
         SampiyonNotu: "Makif Seviye Turnuvası'nda 5'te 5 tam puan ile şampiyon! (28 Kasım 2026)",
         SlaytSuresiSn: "25",
@@ -1035,7 +1205,7 @@
       puanDurumu: [
         { sira: "1", oyuncu: "Eymen ULUTÜRK", sinif: "12-ATP", oynanan: "5", galibiyet: "5", beraberlik: "0", maglubiyet: "0", puan: "5.0" },
         { sira: "2", oyuncu: "Tahir", sinif: "Konuk", oynanan: "5", galibiyet: "4", beraberlik: "0", maglubiyet: "1", puan: "4.0" },
-        { sira: "3", oyuncu: "Hasan Hüseyin", sinif: "12-ATP", oynanan: "4", galibiyet: "2", beraberlik: "0", maglubiyet: "2", puan: "3.0" },
+        { sira: "3", oyuncu: "Hasan Hüseyin ÇOŞKUN", sinif: "12-ATP", oynanan: "4", galibiyet: "2", beraberlik: "0", maglubiyet: "2", puan: "3.0" },
         { sira: "4", oyuncu: "Abdullah ATAŞ", sinif: "9-B", oynanan: "5", galibiyet: "2", beraberlik: "1", maglubiyet: "2", puan: "2.5" },
         { sira: "5", oyuncu: "Uğur Aslan KAŞ", sinif: "10-ATP", oynanan: "4", galibiyet: "1", beraberlik: "1", maglubiyet: "2", puan: "2.5" },
         { sira: "6", oyuncu: "Barış MAVİ", sinif: "11-ATP", oynanan: "4", galibiyet: "1", beraberlik: "1", maglubiyet: "2", puan: "2.5" },
@@ -1164,17 +1334,51 @@
     let isPaused = false;
     let solutionRevealed = false;
 
+    function parseSolvers(data) {
+      if (Array.isArray(data.bulmacaCozuculeri) && data.bulmacaCozuculeri.length > 0) {
+        return data.bulmacaCozuculeri;
+      }
+      const a = data.ayarlar || {};
+      const raw = (a.BulmacayiBilenler || a.BulmacaCozuculeri || "").trim();
+      if (!raw) return [];
+      const sep = raw.includes("|") ? "|" : raw.includes("\n") ? "\n" : raw.includes(";") ? ";" : ",";
+      return raw
+        .split(sep)
+        .map((entry) => entry.trim())
+        .filter(Boolean)
+        .map((entry) => {
+          let left = entry;
+          let bulmaca = "";
+          const dashIdx = entry.indexOf("—");
+          if (dashIdx !== -1) {
+            left = entry.slice(0, dashIdx).trim();
+            bulmaca = entry.slice(dashIdx + 1).trim();
+          }
+          let ogrenci = left;
+          let sinif = "";
+          const m = left.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+          if (m) {
+            ogrenci = m[1].trim();
+            sinif = m[2].trim();
+          }
+          return { ogrenci, sinif, bulmaca };
+        })
+        .filter((s) => s.ogrenci);
+    }
+
     function buildSlides(data) {
       const list = [];
       const bulmacalar = data.bulmacalar || [];
       const puanlar = data.puanDurumu || [];
       const duyurular = data.duyurular || [];
       const bilgiler = data.bilgiKartlari || [];
+      const cozuculer = parseSolvers(data);
 
-      // Dengeli slayt sırası: Bulmaca -> Turnuva Sonuçları -> Bulmaca -> Duyurular -> Satranç Bilgisi...
+      // Dengeli slayt sırası: Bulmaca -> Turnuva Sonuçları -> Bulmaca -> Bulmacayı Bilenler -> Duyurular -> Satranç Bilgisi...
       let pIdx = 0;
       let iIdx = 0;
       let insertedLeaderboard = false;
+      let insertedSolvers = false;
       let insertedAnnouncements = false;
 
       if (bulmacalar.length > 0) {
@@ -1187,6 +1391,9 @@
       if (pIdx < bulmacalar.length) {
         list.push({ type: "puzzle", data: bulmacalar[pIdx++] });
       }
+      list.push({ type: "solvers", data: cozuculer });
+      insertedSolvers = true;
+
       if (duyurular.length > 0) {
         list.push({ type: "announcements", data: duyurular });
         insertedAnnouncements = true;
@@ -1201,6 +1408,9 @@
       }
       if (!insertedLeaderboard && puanlar.length > 0) {
         list.push({ type: "leaderboard", data: puanlar });
+      }
+      if (!insertedSolvers) {
+        list.push({ type: "solvers", data: cozuculer });
       }
       if (!insertedAnnouncements && duyurular.length > 0) {
         list.push({ type: "announcements", data: duyurular });
@@ -1237,6 +1447,8 @@
 
       if (slide.type === "puzzle") {
         const p = slide.data;
+        const a = appData.ayarlar || {};
+        const bulmacaEposta = a.BulmacaEposta || a.OkulEposta || "964614@meb.k12.tr";
         const turn = parseFenTurn(p.fen);
         const diffKey = (p.zorluk || "orta").toLowerCase();
         const diffClass = diffKey.includes("zor") ? "zor" : diffKey.includes("orta") ? "orta" : "kolay";
@@ -1274,9 +1486,12 @@
                      </div>`
                   : `<div class="solution-box hidden-answer">
                        <span class="solution-label">Cevabını Buldun mu?</span>
-                       <span class="solution-move" style="font-size:1.05rem;">Kulüp Sorumlusuna İlet!</span>
+                       <span class="solution-move" style="font-size:1.05rem;">E-Posta ile Gönder!</span>
                      </div>`
               }
+              <div class="puzzle-submit-note">
+                ✉️ Çözümünü ad-soyad ve sınıfınla birlikte <strong>${escapeHtml(bulmacaEposta)}</strong> adresine gönder — doğru bilenler panoda ilan edilir!
+              </div>
             </div>
           </div>
         `;
@@ -1324,6 +1539,63 @@
             </table>
           </div>
         `;
+      } else if (slide.type === "solvers") {
+        const items = (slide.data || []).slice(0, 8);
+        const a = appData.ayarlar || {};
+        const bulmacaEposta = a.BulmacaEposta || a.OkulEposta || "964614@meb.k12.tr";
+        const sorumlular =
+          a.OgrenciSorumlulari || "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)";
+
+        badgeEl.className = "slide-badge solvers";
+        badgeEl.textContent = "🏅 BULMACAYI BİLENLER";
+        titleEl.textContent =
+          items.length > 0 ? "Doğru Cevap Veren Öğrencilerimiz" : "Satranç Bulmacası — Cevap Gönder & İlan Edil!";
+
+        if (items.length > 0) {
+          bodyEl.innerHTML = `
+            <div class="solvers-wrap">
+              <div class="solvers-grid">
+                ${items
+                  .map(
+                    (s) => `
+                      <div class="solver-card">
+                        <div class="solver-medal">★</div>
+                        <div class="solver-info">
+                          <div class="solver-name">${escapeHtml(s.ogrenci)}</div>
+                          <div class="solver-meta">
+                            ${s.sinif ? `<span class="class-tag">${escapeHtml(s.sinif)}</span>` : ""}
+                            ${s.bulmaca ? `<span>${escapeHtml(s.bulmaca)}</span>` : "<span>Doğru Çözüm</span>"}
+                          </div>
+                        </div>
+                      </div>
+                    `
+                  )
+                  .join("")}
+              </div>
+              <div class="solvers-footer">
+                <span>✉️ Sen de çözümünü ad-soyad ve sınıfınla gönder: <strong>${escapeHtml(bulmacaEposta)}</strong></span>
+                <span>♟ Katılım (Lichess): <strong>${escapeHtml(sorumlular)}</strong></span>
+              </div>
+            </div>
+          `;
+        } else {
+          bodyEl.innerHTML = `
+            <div class="solvers-wrap">
+              <div class="solvers-empty">
+                <div class="solvers-empty-icon">🏅</div>
+                <div class="solvers-empty-title">İlk Doğru Cevap Senden Olsun!</div>
+                <div class="solvers-empty-desc">
+                  Günün satranç bulmacasının çözümünü <strong>ad-soyad</strong> ve <strong>sınıf</strong> bilginle birlikte okul e-posta adresine gönder; doğru bilen öğrencilerimiz bu panoda ilan edilecektir.
+                </div>
+                <div class="solvers-email-pill">✉️ ${escapeHtml(bulmacaEposta)}</div>
+              </div>
+              <div class="solvers-footer">
+                <span>♟ Kulübe ve turnuvalara katılmak için <strong>Lichess</strong> hesabı açıp bilgilerini ilet:</span>
+                <strong>${escapeHtml(sorumlular)}</strong>
+              </div>
+            </div>
+          `;
+        }
       } else if (slide.type === "announcements") {
         const items = slide.data.slice(0, 5);
         badgeEl.className = "slide-badge announcements";
@@ -1472,7 +1744,7 @@
 
       // Turnuva geri sayımı
       const ayar = appData.ayarlar || {};
-      const tDate = parseTargetDate(ayar.TurnuvaTarihi);
+      const tDate = parseTargetDate(ayar.YeniTurnuvaTarihi || ayar.TurnuvaTarihi);
       const tCard = document.getElementById("turnuva-karti");
       if (tDate && tCard) {
         const diffMs = tDate.getTime() - now.getTime();
@@ -1520,6 +1792,11 @@
         : "Kulüp Çalışma Saatleri";
       document.getElementById("kulup-saatleri").textContent =
         turnuvaSaatleri || a.KulupSaatleri || "Belirlenmedi";
+      const ogrSorumluEl = document.getElementById("ogrenci-sorumlulari");
+      if (ogrSorumluEl) {
+        ogrSorumluEl.textContent =
+          a.OgrenciSorumlulari || "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)";
+      }
       document.getElementById("kulup-sorumlusu").textContent =
         a.KulupSorumlusu || "Kadir KAVAL";
       document.getElementById("alt-bant-baslik").textContent =

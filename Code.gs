@@ -158,6 +158,19 @@ function getPanoVerisi() {
       return text !== "";
     });
 
+  const bulmacaCozuculeri = readSheetRows_(ss, "BulmacaCozuculeri")
+    .map(function (row) {
+      return {
+        ogrenci: (row[0] || "").trim(),
+        sinif: (row[1] || "").trim(),
+        bulmaca: (row[2] || "").trim(),
+        tarih: (row[3] || "").trim(),
+      };
+    })
+    .filter(function (item) {
+      return item.ogrenci !== "";
+    });
+
   return {
     ok: true,
     guncelleme: Utilities.formatDate(
@@ -172,6 +185,7 @@ function getPanoVerisi() {
     bilgiKartlari: bilgiKartlari,
     dersProgrami: dersProgrami,
     duyurular: duyurular,
+    bulmacaCozuculeri: bulmacaCozuculeri,
   };
 }
 
@@ -200,6 +214,7 @@ function eksikSekmeleriOlustur() {
     BilgiKartlari: [["Kategori", "Baslik", "Aciklama", "FEN"]],
     DersProgrami: [["Ders", "Baslangic", "Bitis"]],
     Duyurular: [["Duyuru"]],
+    BulmacaCozuculeri: [["Ogrenci", "Sinif", "Bulmaca", "Tarih"]],
   };
 
   const eklenenler = [];
