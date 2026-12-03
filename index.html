@@ -1678,8 +1678,8 @@
     function parseTargetDate(str) {
       if (!str) return null;
       const clean = String(str).trim();
-      // GG.AA.YYYY SS:DD desteği
-      const trMatch = clean.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+      // GG.AA.YYYY, GG/AA/YYYY veya GG-AA-YYYY (isteğe bağlı SS:DD) desteği
+      const trMatch = clean.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
       if (trMatch) {
         return new Date(
           Number(trMatch[3]),
@@ -1688,6 +1688,25 @@
           Number(trMatch[4] || 9),
           Number(trMatch[5] || 0)
         );
+      }
+      // Türkçe ay adı desteği: örn. "25 Aralık 2026 10:00"
+      const aylar = {
+        ocak: 0, subat: 1, şubat: 1, mart: 2, nisan: 3, mayis: 4, mayıs: 4,
+        haziran: 5, temmuz: 6, agustos: 7, ağustos: 7, eylul: 8, eylül: 8,
+        ekim: 9, kasim: 10, kasım: 10, aralik: 11, aralık: 11,
+      };
+      const trNameMatch = clean.match(/^(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+      if (trNameMatch) {
+        const ayKey = trNameMatch[2].toLocaleLowerCase("tr-TR");
+        if (aylar[ayKey] !== undefined) {
+          return new Date(
+            Number(trNameMatch[3]),
+            aylar[ayKey],
+            Number(trNameMatch[1]),
+            Number(trNameMatch[4] || 9),
+            Number(trNameMatch[5] || 0)
+          );
+        }
       }
       const d = new Date(clean.replace(" ", "T"));
       return isNaN(d.getTime()) ? null : d;
@@ -1698,20 +1717,36 @@
 
       // Turnuva geri sayımı
       const ayar = appData.ayarlar || {};
-      const tDate = parseTargetDate(ayar.YeniTurnuvaTarihi || ayar.TurnuvaTarihi);
+      const rawTarih = (
+        ayar.YeniTurnuvaTarihi ||
+        ayar.YaklasanTurnuvaTarihi ||
+        ayar.TurnuvaTarihi ||
+        ""
+      ).trim();
+      const tTitle =
+        ayar.YeniTurnuvaAdi ||
+        ayar.YaklasanTurnuvaAdi ||
+        ayar.TurnuvaAdi ||
+        "Turnuva";
       const tCard = document.getElementById("turnuva-karti");
-      if (tDate && tCard) {
-        const diffMs = tDate.getTime() - now.getTime();
+      if (rawTarih && tCard) {
         tCard.style.display = "flex";
-        document.getElementById("turnuva-adi-metni").textContent = ayar.TurnuvaAdi || "Turnuva";
-        if (diffMs > 0) {
-          const days = Math.floor(diffMs / 86400000);
-          const hours = Math.floor((diffMs % 86400000) / 3600000);
-          const mins = Math.floor((diffMs % 3600000) / 60000);
-          document.getElementById("turnuva-geri-sayim").textContent =
-            days > 0 ? `${days} gün ${hours} saat` : `${hours} saat ${mins} dk`;
+        document.getElementById("turnuva-adi-metni").textContent = tTitle;
+        const tDate = parseTargetDate(rawTarih);
+        if (tDate) {
+          const diffMs = tDate.getTime() - now.getTime();
+          if (diffMs > 0) {
+            const days = Math.floor(diffMs / 86400000);
+            const hours = Math.floor((diffMs % 86400000) / 3600000);
+            const mins = Math.floor((diffMs % 3600000) / 60000);
+            document.getElementById("turnuva-geri-sayim").textContent =
+              days > 0 ? `${days} gün ${hours} saat` : `${hours} saat ${mins} dk`;
+          } else {
+            document.getElementById("turnuva-geri-sayim").textContent = "BAŞLADI!";
+          }
         } else {
-          document.getElementById("turnuva-geri-sayim").textContent = "BAŞLADI!";
+          // Tarih formatı değilse yazılan metni doğrudan göster (örn. "Cumartesi 20:00")
+          document.getElementById("turnuva-geri-sayim").textContent = rawTarih;
         }
       } else if (tCard) {
         tCard.style.display = "none";
