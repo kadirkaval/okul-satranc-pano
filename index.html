@@ -1396,52 +1396,28 @@
 
     function buildSlides(data) {
       const list = [];
-      const bulmacalar = data.bulmacalar || [];
+      // Haftalık 1 aktif bulmaca (Bulmacalar sekmesinde Aktif = EVET olan ilk bulmaca)
+      const bulmacalar = (data.bulmacalar || []).slice(0, 1);
       const puanlar = data.puanDurumu || [];
       const duyurular = data.duyurular || [];
       const bilgiler = data.bilgiKartlari || [];
       const cozuculer = parseSolvers(data);
 
-      // Dengeli slayt sırası: Bulmaca -> Turnuva Sonuçları -> Bulmaca -> Bulmacayı Bilenler -> Duyurular -> Satranç Bilgisi...
-      let pIdx = 0;
+      // Dengeli slayt sırası: Haftanın Bulmacası -> Turnuva Sonuçları -> Bulmacayı Bilenler -> Duyurular -> Satranç Bilgisi...
       let iIdx = 0;
-      let insertedLeaderboard = false;
-      let insertedSolvers = false;
-      let insertedAnnouncements = false;
 
       if (bulmacalar.length > 0) {
-        list.push({ type: "puzzle", data: bulmacalar[pIdx++] });
+        list.push({ type: "puzzle", data: bulmacalar[0] });
       }
       if (puanlar.length > 0) {
         list.push({ type: "leaderboard", data: puanlar });
-        insertedLeaderboard = true;
-      }
-      if (pIdx < bulmacalar.length) {
-        list.push({ type: "puzzle", data: bulmacalar[pIdx++] });
       }
       list.push({ type: "solvers", data: cozuculer });
-      insertedSolvers = true;
-
       if (duyurular.length > 0) {
         list.push({ type: "announcements", data: duyurular });
-        insertedAnnouncements = true;
       }
-      while (pIdx < bulmacalar.length || iIdx < bilgiler.length) {
-        if (iIdx < bilgiler.length) {
-          list.push({ type: "info", data: bilgiler[iIdx++] });
-        }
-        if (pIdx < bulmacalar.length) {
-          list.push({ type: "puzzle", data: bulmacalar[pIdx++] });
-        }
-      }
-      if (!insertedLeaderboard && puanlar.length > 0) {
-        list.push({ type: "leaderboard", data: puanlar });
-      }
-      if (!insertedSolvers) {
-        list.push({ type: "solvers", data: cozuculer });
-      }
-      if (!insertedAnnouncements && duyurular.length > 0) {
-        list.push({ type: "announcements", data: duyurular });
+      while (iIdx < bilgiler.length) {
+        list.push({ type: "info", data: bilgiler[iIdx++] });
       }
       return list;
     }
@@ -1482,8 +1458,8 @@
         const diffClass = diffKey.includes("zor") ? "zor" : diffKey.includes("orta") ? "orta" : "kolay";
 
         badgeEl.className = "slide-badge";
-        badgeEl.textContent = "♟ GÜNÜN BULMACASI";
-        titleEl.textContent = p.baslik || "Satranç Bulmacası";
+        badgeEl.textContent = "♟ HAFTANIN BULMACASI";
+        titleEl.textContent = p.baslik || "Haftanın Satranç Bulmacası";
 
         const hasSolution = Boolean(p.cozum && p.cozum.trim());
         bodyEl.innerHTML = `
@@ -1577,7 +1553,7 @@
         badgeEl.className = "slide-badge solvers";
         badgeEl.textContent = "🏅 BULMACAYI BİLENLER";
         titleEl.textContent =
-          items.length > 0 ? "Doğru Cevap Veren Öğrencilerimiz" : "Satranç Bulmacası — Cevap Gönder & İlan Edil!";
+          items.length > 0 ? "Doğru Cevap Veren Öğrencilerimiz" : "Haftanın Bulmacası — Cevap Gönder & İlan Edil!";
 
         if (items.length > 0) {
           bodyEl.innerHTML = `
@@ -1613,7 +1589,7 @@
                 <div class="solvers-empty-icon">🏅</div>
                 <div class="solvers-empty-title">İlk Doğru Cevap Senden Olsun!</div>
                 <div class="solvers-empty-desc">
-                  Günün satranç bulmacasının çözümünü <strong>ad-soyad</strong> ve <strong>sınıf</strong> bilginle birlikte okul e-posta adresine gönder; doğru bilen öğrencilerimiz bu panoda ilan edilecektir.
+                  Haftanın satranç bulmacasının çözümünü <strong>ad-soyad</strong> ve <strong>sınıf</strong> bilginle birlikte okul e-posta adresine gönder; doğru bilen öğrencilerimiz bu panoda ilan edilecektir.
                 </div>
                 <div class="solvers-email-pill">✉️ ${escapeHtml(bulmacaEposta)}</div>
               </div>
