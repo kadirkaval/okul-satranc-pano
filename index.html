@@ -225,7 +225,7 @@
       border-color: rgba(59, 130, 246, 0.45);
     }
 
-    .slide-badge.matches {
+    .slide-badge.announcements {
       background: rgba(16, 185, 129, 0.18);
       color: #6ee7b7;
       border-color: rgba(16, 185, 129, 0.45);
@@ -572,83 +572,77 @@
       color: var(--gold-light);
     }
 
-    /* ================= MATCHES SLIDE ================= */
-    .matches-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+    .standings-table.compact {
+      border-spacing: 0 clamp(2px, 0.45vh, 5px);
     }
 
-    .match-card {
+    .standings-table.compact td {
+      padding: clamp(3px, 0.6vh, 7px) 12px;
+      font-size: clamp(0.84rem, 1.05vw, 1.18rem);
+    }
+
+    .standings-table.compact .rank-badge {
+      width: clamp(22px, 3vh, 28px);
+      height: clamp(22px, 3vh, 28px);
+      font-size: 0.85em;
+    }
+
+    /* ================= ANNOUNCEMENTS SLIDE ================= */
+    .announcements-list {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(8px, 1.35vh, 14px);
+    }
+
+    .announcement-card {
       background: rgba(15, 23, 42, 0.78);
       border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--emerald);
       border-radius: 14px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .match-top {
+      padding: clamp(11px, 1.65vh, 18px) 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 700;
+      gap: 16px;
     }
 
-    .match-status {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      background: rgba(148, 163, 184, 0.15);
-      color: #e2e8f0;
+    .announcement-card.featured {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.82));
+      border-color: rgba(245, 158, 11, 0.35);
+      border-left: 4px solid var(--gold);
     }
 
-    .match-status.live {
-      background: rgba(16, 185, 129, 0.2);
+    .announcement-badge {
+      width: clamp(32px, 4.4vh, 42px);
+      height: clamp(32px, 4.4vh, 42px);
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .match-status.done {
-      background: rgba(245, 158, 11, 0.18);
-      color: var(--gold-light);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-
-    .match-players {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .match-side {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: clamp(1rem, 1.25vw, 1.35rem);
-      font-weight: 700;
-    }
-
-    .side-chip {
-      width: 18px;
-      height: 18px;
-      border-radius: 4px;
+      justify-content: center;
+      font-weight: 900;
+      font-size: clamp(1rem, 1.4vw, 1.35rem);
       flex-shrink: 0;
     }
 
-    .side-chip.white {
-      background: #f8fafc;
-      border: 2px solid #94a3b8;
+    .announcement-card.featured .announcement-badge {
+      background: rgba(245, 158, 11, 0.22);
+      color: var(--gold-light);
     }
 
-    .side-chip.black {
-      background: #0f172a;
-      border: 2px solid #cbd5e1;
+    .announcement-text {
+      font-size: clamp(0.98rem, 1.32vw, 1.42rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: #f1f5f9;
+    }
+
+    .announcement-card.featured .announcement-text {
+      font-weight: 700;
+      color: #ffffff;
     }
 
     /* ================= INFO / OPENING SLIDE ================= */
@@ -936,7 +930,6 @@
       .main-grid { grid-template-columns: 1fr; }
       .puzzle-layout { grid-template-columns: 1fr; justify-items: center; }
       .board-svg, .board-svg.compact { width: min(82vw, 380px); height: min(82vw, 380px); }
-      .matches-grid { grid-template-columns: 1fr; }
       .signature { display: none; }
     }
   </style>
@@ -955,7 +948,7 @@
         </div>
         <div class="school-meta">
           <div class="school-name" id="okul-adi">MEHMET AKİF ERSOY MESLEKİ VE TEKNİK ANADOLU LİSESİ</div>
-          <div class="board-subtitle" id="pano-basligi">SATRANÇ KULÜBÜ VE TURNUVA PANOSU</div>
+          <div class="board-subtitle" id="pano-basligi">SATRANÇ KULÜBÜ PANOSU</div>
         </div>
       </div>
 
@@ -1026,7 +1019,7 @@
           </div>
           <div class="club-meta-list">
             <div class="club-meta-row">
-              <span>Kulüp Çalışma Saatleri</span>
+              <span id="kulup-saatleri-etiket">Kulüp Çalışma Saatleri</span>
               <strong id="kulup-saatleri">—</strong>
             </div>
             <div class="club-meta-row">
@@ -1058,15 +1051,15 @@
       guncelleme: "DEMO",
       ayarlar: {
         OkulAdi: "MEHMET AKİF ERSOY MESLEKİ VE TEKNİK ANADOLU LİSESİ",
-        PanoBasligi: "SATRANÇ KULÜBÜ VE TURNUVA PANOSU",
+        PanoBasligi: "SATRANÇ KULÜBÜ PANOSU",
         BolumImza: "Bilişim Teknolojileri Bölümü",
         Hazirlayan: "Kadir KAVAL",
         KulupSorumlusu: "Kadir KAVAL",
-        KulupSaatleri: "Çarşamba 15:10 - 16:30 (Satranç Odası)",
-        TurnuvaAdi: "Okul Satranç Turnuvası",
+        HaftalikTurnuvaSaatleri: "Çarşamba 15:10 - 16:30 (Satranç Odası)",
+        TurnuvaAdi: "Makif Seviye Turnuvası",
         TurnuvaTarihi: "2026-12-25 10:00",
-        HaftaninSampiyonu: "Ahmet YILMAZ (11-A)",
-        SampiyonNotu: "Son turda 5/5 tam puan ile lider!",
+        HaftaninSampiyonu: "Eymen ULUTÜRK (12-ATP)",
+        SampiyonNotu: "Makif Seviye Turnuvası'nda 5'te 5 tam puan ile şampiyon! (28 Kasım 2026)",
         SlaytSuresiSn: "12",
         AltBantBaslik: "SATRANÇ DUYURULARI",
       },
@@ -1097,22 +1090,15 @@
         },
       ],
       puanDurumu: [
-        { sira: "1", oyuncu: "Ahmet YILMAZ", sinif: "11-A", oynanan: "5", galibiyet: "5", beraberlik: "0", maglubiyet: "0", puan: "5.0" },
-        { sira: "2", oyuncu: "Zeynep KAYA", sinif: "10-B", oynanan: "5", galibiyet: "4", beraberlik: "1", maglubiyet: "0", puan: "4.5" },
-        { sira: "3", oyuncu: "Mehmet DEMİR", sinif: "12-A", oynanan: "5", galibiyet: "4", beraberlik: "0", maglubiyet: "1", puan: "4.0" },
-        { sira: "4", oyuncu: "Elif ŞAHİN", sinif: "9-C", oynanan: "5", galibiyet: "3", beraberlik: "1", maglubiyet: "1", puan: "3.5" },
-        { sira: "5", oyuncu: "Emir ÖZTÜRK", sinif: "11-B", oynanan: "5", galibiyet: "3", beraberlik: "0", maglubiyet: "2", puan: "3.0" },
-        { sira: "6", oyuncu: "Defne ARSLAN", sinif: "10-A", oynanan: "5", galibiyet: "2", beraberlik: "2", maglubiyet: "1", puan: "3.0" },
-        { sira: "7", oyuncu: "Yusuf ÇELİK", sinif: "9-A", oynanan: "5", galibiyet: "2", beraberlik: "1", maglubiyet: "2", puan: "2.5" },
-        { sira: "8", oyuncu: "Merve AYDIN", sinif: "11-C", oynanan: "5", galibiyet: "2", beraberlik: "0", maglubiyet: "3", puan: "2.0" },
-      ],
-      eslesmeler: [
-        { masa: "1", tur: "6. Tur", beyaz: "Ahmet YILMAZ (11-A)", siyah: "Zeynep KAYA (10-B)", sonuc: "Oynanıyor", saat: "12:15" },
-        { masa: "2", tur: "6. Tur", beyaz: "Mehmet DEMİR (12-A)", siyah: "Elif ŞAHİN (9-C)", sonuc: "1 - 0", saat: "12:15" },
-        { masa: "3", tur: "6. Tur", beyaz: "Emir ÖZTÜRK (11-B)", siyah: "Defne ARSLAN (10-A)", sonuc: "½ - ½", saat: "12:15" },
-        { masa: "4", tur: "6. Tur", beyaz: "Yusuf ÇELİK (9-A)", siyah: "Merve AYDIN (11-C)", sonuc: "0 - 1", saat: "12:15" },
-        { masa: "5", tur: "6. Tur", beyaz: "Kerem AKSOY (10-C)", siyah: "Ecrin YILDIZ (9-B)", sonuc: "12:50", saat: "12:50" },
-        { masa: "6", tur: "6. Tur", beyaz: "Burak KOÇ (12-B)", siyah: "Sude POLAT (11-A)", sonuc: "12:50", saat: "12:50" },
+        { sira: "1", oyuncu: "Eymen ULUTÜRK", sinif: "12-ATP", oynanan: "5", galibiyet: "5", beraberlik: "0", maglubiyet: "0", puan: "5.0" },
+        { sira: "2", oyuncu: "Tahir", sinif: "Konuk", oynanan: "5", galibiyet: "4", beraberlik: "0", maglubiyet: "1", puan: "4.0" },
+        { sira: "3", oyuncu: "Hasan Hüseyin", sinif: "12-ATP", oynanan: "4", galibiyet: "2", beraberlik: "0", maglubiyet: "2", puan: "3.0" },
+        { sira: "4", oyuncu: "Abdullah ATAŞ", sinif: "9-B", oynanan: "5", galibiyet: "2", beraberlik: "1", maglubiyet: "2", puan: "2.5" },
+        { sira: "5", oyuncu: "Uğur Aslan KAŞ", sinif: "10-ATP", oynanan: "4", galibiyet: "1", beraberlik: "1", maglubiyet: "2", puan: "2.5" },
+        { sira: "6", oyuncu: "Barış MAVİ", sinif: "11-ATP", oynanan: "4", galibiyet: "1", beraberlik: "1", maglubiyet: "2", puan: "2.5" },
+        { sira: "7", oyuncu: "Oğuzhan", sinif: "10-D", oynanan: "5", galibiyet: "2", beraberlik: "1", maglubiyet: "2", puan: "2.5" },
+        { sira: "8", oyuncu: "Doruk Taha", sinif: "9-B", oynanan: "4", galibiyet: "1", beraberlik: "0", maglubiyet: "3", puan: "2.0" },
+        { sira: "9", oyuncu: "Mehmet ONUR", sinif: "11-D", oynanan: "4", galibiyet: "0", beraberlik: "0", maglubiyet: "4", puan: "1.0" },
       ],
       bilgiKartlari: [
         {
@@ -1141,6 +1127,7 @@
         { ders: "10", baslangic: "16:40", bitis: "17:20" },
       ],
       duyurular: [
+        "🏆 Makif Seviye Turnuvası (28 Kasım 2026) sonuçlandı! 5'te 5 tam puan ile şampiyon olan Eymen ULUTÜRK'ü (12-ATP) ve katılan tüm sporcuları tebrik ederiz.",
         "Okul Satranç Turnuvası kayıtları Bilişim Teknolojileri Bölümü'nde devam etmektedir.",
         "Satranç Kulübü her Çarşamba 15:10'da Satranç Odası'nda toplanmaktadır.",
         "Günün mat sorusunu çözen öğrencilerimiz cevaplarını kulüp sorumlusuna iletebilir!",
@@ -1236,14 +1223,14 @@
       const list = [];
       const bulmacalar = data.bulmacalar || [];
       const puanlar = data.puanDurumu || [];
-      const maclar = data.eslesmeler || [];
+      const duyurular = data.duyurular || [];
       const bilgiler = data.bilgiKartlari || [];
 
-      // Dengeli slayt sırası: Bulmaca -> Puan Durumu -> Bulmaca -> Eşleşmeler -> Bilgi...
+      // Dengeli slayt sırası: Bulmaca -> Turnuva Sonuçları -> Bulmaca -> Duyurular -> Satranç Bilgisi...
       let pIdx = 0;
       let iIdx = 0;
       let insertedLeaderboard = false;
-      let insertedMatches = false;
+      let insertedAnnouncements = false;
 
       if (bulmacalar.length > 0) {
         list.push({ type: "puzzle", data: bulmacalar[pIdx++] });
@@ -1255,9 +1242,9 @@
       if (pIdx < bulmacalar.length) {
         list.push({ type: "puzzle", data: bulmacalar[pIdx++] });
       }
-      if (maclar.length > 0) {
-        list.push({ type: "matches", data: maclar });
-        insertedMatches = true;
+      if (duyurular.length > 0) {
+        list.push({ type: "announcements", data: duyurular });
+        insertedAnnouncements = true;
       }
       while (pIdx < bulmacalar.length || iIdx < bilgiler.length) {
         if (iIdx < bilgiler.length) {
@@ -1270,8 +1257,8 @@
       if (!insertedLeaderboard && puanlar.length > 0) {
         list.push({ type: "leaderboard", data: puanlar });
       }
-      if (!insertedMatches && maclar.length > 0) {
-        list.push({ type: "matches", data: maclar });
+      if (!insertedAnnouncements && duyurular.length > 0) {
+        list.push({ type: "announcements", data: duyurular });
       }
       return list;
     }
@@ -1349,14 +1336,15 @@
           </div>
         `;
       } else if (slide.type === "leaderboard") {
-        const rows = slide.data.slice(0, 8);
+        const rows = slide.data.slice(0, 10);
+        const compactClass = rows.length > 8 ? " compact" : "";
         badgeEl.className = "slide-badge leaderboard";
-        badgeEl.textContent = "🏆 PUAN DURUMU";
+        badgeEl.textContent = "🏆 TURNUVA SONUÇLARI";
         titleEl.textContent = (appData.ayarlar && appData.ayarlar.TurnuvaAdi) || "Okul Satranç Ligi";
 
         bodyEl.innerHTML = `
           <div class="table-wrap">
-            <table class="standings-table">
+            <table class="standings-table${compactClass}">
               <thead>
                 <tr>
                   <th>Sıra</th>
@@ -1391,37 +1379,23 @@
             </table>
           </div>
         `;
-      } else if (slide.type === "matches") {
-        const rows = slide.data.slice(0, 8);
-        const turAdi = rows[0] && rows[0].tur ? rows[0].tur + " Eşleşmeleri" : "Turnuva Eşleşmeleri";
-        badgeEl.className = "slide-badge matches";
-        badgeEl.textContent = "⚔ EŞLEŞMELER";
-        titleEl.textContent = turAdi;
+      } else if (slide.type === "announcements") {
+        const items = slide.data.slice(0, 5);
+        badgeEl.className = "slide-badge announcements";
+        badgeEl.textContent = "📢 DUYURULAR";
+        titleEl.textContent =
+          (appData.ayarlar && appData.ayarlar.AltBantBaslik) || "SATRANÇ DUYURULARI";
 
         bodyEl.innerHTML = `
-          <div class="matches-grid">
-            ${rows
-              .map((m) => {
-                const s = (m.sonuc || "").toLowerCase();
-                const isLive = s.includes("oynan") || s.includes("canl");
-                const isDone = s.includes("-");
-                const stClass = isLive ? "live" : isDone ? "done" : "";
+          <div class="announcements-list">
+            ${items
+              .map((text, idx) => {
+                const featured = idx === 0 ? " featured" : "";
+                const icon = idx === 0 ? "★" : "♟";
                 return `
-                  <div class="match-card">
-                    <div class="match-top">
-                      <span>MASA ${escapeHtml(m.masa || "-")} ${m.saat ? "· " + escapeHtml(m.saat) : ""}</span>
-                      <span class="match-status ${stClass}">${escapeHtml(m.sonuc || "Bekleniyor")}</span>
-                    </div>
-                    <div class="match-players">
-                      <div class="match-side">
-                        <span class="side-chip white" title="Beyaz"></span>
-                        <span>${escapeHtml(m.beyaz)}</span>
-                      </div>
-                      <div class="match-side">
-                        <span class="side-chip black" title="Siyah"></span>
-                        <span>${escapeHtml(m.siyah)}</span>
-                      </div>
-                    </div>
+                  <div class="announcement-card${featured}">
+                    <div class="announcement-badge">${icon}</div>
+                    <div class="announcement-text">${escapeHtml(text)}</div>
                   </div>
                 `;
               })
@@ -1650,7 +1624,7 @@
       document.getElementById("okul-adi").textContent =
         a.OkulAdi || "MEHMET AKİF ERSOY MESLEKİ VE TEKNİK ANADOLU LİSESİ";
       document.getElementById("pano-basligi").textContent =
-        a.PanoBasligi || "SATRANÇ KULÜBÜ VE TURNUVA PANOSU";
+        a.PanoBasligi || "SATRANÇ KULÜBÜ PANOSU";
       document.getElementById("bolum-imza").textContent =
         a.BolumImza || "Bilişim Teknolojileri Bölümü";
       document.getElementById("hazirlayan-imza").textContent =
@@ -1658,8 +1632,15 @@
       document.getElementById("sampiyon-adi").textContent =
         a.HaftaninSampiyonu || "Henüz belirlenmedi";
       document.getElementById("sampiyon-notu").textContent = a.SampiyonNotu || "";
+      const turnuvaSaatleri =
+        a.HaftalikTurnuvaSaatleri ||
+        a.HaftalıkTurnuvaSaatleri ||
+        a.HaftalıkTunuvaSaatleri;
+      document.getElementById("kulup-saatleri-etiket").textContent = turnuvaSaatleri
+        ? "Haftalık Turnuva Saatleri"
+        : "Kulüp Çalışma Saatleri";
       document.getElementById("kulup-saatleri").textContent =
-        a.KulupSaatleri || "Belirlenmedi";
+        turnuvaSaatleri || a.KulupSaatleri || "Belirlenmedi";
       document.getElementById("kulup-sorumlusu").textContent =
         a.KulupSorumlusu || "Kadir KAVAL";
       document.getElementById("alt-bant-baslik").textContent =

@@ -9,11 +9,10 @@ Dış CDN, font veya harici görsel bağımlılığı **bulunmaz**; tüm satran�
 ## Özellikler
 
 - **Günün Satranç Bulmacası (FEN → SVG Tahta):** E-tabloya sadece FEN dizilimini yazmanız yeterlidir; pano otomatik olarak koordinatlı, yüksek çözünürlüklü satranç tahtası çizer. Çözüm hücresi doluysa slaytın son bölümünde doğru hamleyi otomatik açar (boş bırakılırsa yarışma modunda gizli kalır).
-- **Turnuva Puan Durumu:** İlk 8 oyuncu için altın/gümüş/bronz vurgulu canlı sıralama tablosu.
-- **Tur Eşleşmeleri:** Masa bazlı Beyaz / Siyah eşleşmeleri ve canlı durum rozetleri (`Oynanıyor`, `1 - 0`, `½ - ½`, saat).
+- **Turnuva Sonuçları / Puan Durumu:** İlk 10 oyuncu için altın/gümüş/bronz vurgulu canlı sıralama tablosu.
+- **Duyurular Slaytı & Kayan Bant:** Duyurular hem ana sahnede okunaklı kartlar halinde hem de alt kısımda akıcı kayan yazı bandı olarak gösterilir.
 - **Eğitici Kartlar & Açılışlar:** İsteğe bağlı FEN diyagramlı açılış/taktik kartları ve ustalardan sözler.
-- **Canlı Saat, Ders/Teneffüs Takibi ve Turnuva Geri Sayımı:** Sağ panelde anlık ders/teneffüs çubuğu, turnuvaya kalan süre, haftanın satranç lideri ve kulüp saatleri.
-- **Kayan Duyuru Bandı:** Alt kısımda akıcı duyuru şeridi.
+- **Canlı Saat, Ders/Teneffüs Takibi ve Turnuva Geri Sayımı:** Sağ panelde anlık ders/teneffüs çubuğu, turnuvaya kalan süre, haftanın satranç lideri ve haftalık turnuva/kulüp saatleri.
 - **Klavye Kısayolları:** `←` / `→` (slayt değiştir), `Boşluk` (duraklat/devam), `R` (veriyi hemen yenile).
 
 ---
@@ -47,13 +46,13 @@ Hazır şablon e-tablonuz (`kadirkvl@gmail.com` hesabında):
 
 | Sekme | Ne İşe Yarar? |
 | --- | --- |
-| `Ayarlar` | Okul adı, pano başlığı, kulüp saatleri, sorumlu, haftanın lideri, turnuva tarihi, slayt süresi |
+| `Ayarlar` | Okul adı, pano başlığı, haftalık turnuva/kulüp saatleri, sorumlu, haftanın lideri, turnuva tarihi, slayt süresi |
 | `Bulmacalar` | FEN kodu, başlık, görev, zorluk (`Kolay`/`Orta`/`Zor`), ipucu, çözüm ve `Aktif` (`EVET`/`HAYIR`) |
-| `PuanDurumu` | Turnuva sıralaması (`Sira`, `Oyuncu`, `Sinif`, `Oynanan`, `Galibiyet`, `Beraberlik`, `Maglubiyet`, `Puan`) |
-| `Eslesmeler` | Güncel tur eşleşmeleri (`Masa`, `Tur`, `Beyaz`, `Siyah`, `Sonuc`, `Saat`) |
+| `PuanDurumu` | Turnuva sonuçları ve sıralama (`Sira`, `Oyuncu`, `Sinif`, `Oynanan`, `Galibiyet`, `Beraberlik`, `Maglubiyet`, `Puan`) |
 | `BilgiKartlari` | Açılışlar, taktikler ve sözler (`FEN` hücresi doluysa tahta diyagramı da çizilir) |
 | `DersProgrami` | Okul ders başlangıç ve bitiş saatleri (`SS:DD`) |
-| `Duyurular` | Alt kayan yazı duyuruları |
+| `Duyurular` | Ana sahne duyuru slaytı ve alt kayan yazı bandı |
+| `OgrenciListesi` | Satranç kulübü / egzersiz öğrenci referans listesi |
 
 ### İpucu: Yeni Bulmaca FEN Kodu Nasıl Alınır?
 Herhangi bir konumu [Lichess Tahta Editörü](https://lichess.org/editor) üzerinde dizip altındaki **FEN** metnini kopyalayarak `Bulmacalar` sekmesindeki `FEN` sütununa yapıştırmanız yeterlidir.
