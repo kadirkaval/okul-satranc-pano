@@ -940,25 +940,26 @@
     /* Club Info Card */
     .club-card {
       flex: 1 1 auto;
-      justify-content: center;
+      justify-content: space-between;
+      gap: clamp(6px, 1.1vh, 14px);
       border-top: 4px solid var(--emerald);
-      padding: clamp(12px, 2vh, 20px) 18px;
+      padding: clamp(9px, 1.5vh, 16px) 16px;
     }
 
     .club-meta-list {
       display: flex;
       flex-direction: column;
-      gap: clamp(10px, 1.8vh, 18px);
+      gap: clamp(5px, 1vh, 12px);
     }
 
     .club-meta-row {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 1px;
     }
 
     .club-meta-row span {
-      font-size: clamp(0.7rem, 1.15vh, 0.8rem);
+      font-size: clamp(0.64rem, 1.05vh, 0.74rem);
       text-transform: uppercase;
       letter-spacing: 0.09em;
       color: var(--text-muted);
@@ -966,16 +967,66 @@
     }
 
     .club-meta-row strong {
-      font-size: clamp(0.92rem, min(1.18vw, 2vh), 1.24rem);
+      font-size: clamp(0.82rem, min(1.04vw, 1.8vh), 1.12rem);
       color: #f8fafc;
-      line-height: 1.32;
+      line-height: 1.26;
     }
 
     .club-meta-sub {
-      font-size: clamp(0.76rem, min(0.92vw, 1.5vh), 0.92rem);
+      font-size: clamp(0.68rem, min(0.82vw, 1.35vh), 0.84rem);
       color: #93c5fd;
-      line-height: 1.3;
-      margin-top: 2px;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+
+    .lichess-team-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 11px;
+      padding: clamp(6px, 1vh, 10px) 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lichess-team-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lichess-team-label {
+      font-size: clamp(0.62rem, 1vh, 0.72rem);
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+    }
+
+    .lichess-team-name {
+      font-size: clamp(0.9rem, min(1.18vw, 2vh), 1.22rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .lichess-team-url {
+      font-size: clamp(0.66rem, min(0.8vw, 1.3vh), 0.82rem);
+      color: #93c5fd;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-qr {
+      width: clamp(48px, 8.2vh, 72px);
+      height: clamp(48px, 8.2vh, 72px);
+      border-radius: 7px;
+      flex-shrink: 0;
+      display: block;
     }
 
     /* ================= BOTTOM TICKER ================= */
@@ -1124,8 +1175,15 @@
             <div class="club-meta-row">
               <span>Görevli Öğrenciler</span>
               <strong id="ogrenci-sorumlulari">Eymen Ulutürk (12-ATP)<br />Hasan Hüseyin Çoşkun (12-ATP)</strong>
-              <small class="club-meta-sub">Katılmak için Lichess hesabı açıp bilgilerinizi iletin</small>
             </div>
+          </div>
+          <div class="lichess-team-box">
+            <div class="lichess-team-info">
+              <span class="lichess-team-label">♟ LİCHESS TAKIMIMIZ · KATIL</span>
+              <div class="lichess-team-name" id="lichess-takim-adi">Makif Satranç SK</div>
+              <div class="lichess-team-url" id="lichess-takim-link">lichess.org/team/makif-satranc-sk</div>
+            </div>
+            <svg class="team-qr" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-label="Makif Satranç SK Lichess QR"><rect width="33" height="33" fill="#ffffff"/><path stroke="#0f172a" stroke-width="1" transform="translate(2,2.5)" d="M0,0h7M10,0h1M12,0h4M18,0h2M22,0h7M0,1h1M6,1h1M9,1h1M11,1h1M13,1h3M17,1h1M20,1h1M22,1h1M28,1h1M0,2h1M2,2h3M6,2h1M9,2h1M11,2h1M16,2h2M20,2h1M22,2h1M24,2h3M28,2h1M0,3h1M2,3h3M6,3h1M9,3h2M14,3h2M18,3h2M22,3h1M24,3h3M28,3h1M0,4h1M2,4h3M6,4h1M9,4h1M11,4h1M13,4h6M22,4h1M24,4h3M28,4h1M0,5h1M6,5h1M8,5h1M12,5h1M14,5h2M18,5h3M22,5h1M28,5h1M0,6h7M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h7M9,7h4M14,7h1M16,7h3M20,7h1M0,8h1M3,8h1M5,8h2M8,8h2M13,8h1M18,8h1M20,8h2M23,8h1M0,9h4M5,9h1M7,9h1M9,9h4M16,9h1M20,9h3M25,9h1M28,9h1M0,10h1M2,10h2M5,10h2M10,10h1M12,10h2M17,10h1M19,10h1M21,10h1M24,10h4M0,11h2M3,11h3M8,11h3M13,11h1M15,11h2M18,11h1M24,11h1M26,11h2M1,12h2M6,12h1M10,12h1M12,12h2M17,12h1M19,12h4M25,12h1M27,12h2M2,13h2M8,13h3M14,13h1M19,13h1M0,14h1M5,14h3M11,14h1M13,14h1M17,14h1M20,14h1M22,14h1M25,14h4M0,15h1M3,15h2M7,15h1M9,15h3M13,15h3M17,15h2M20,15h1M22,15h2M25,15h1M27,15h1M0,16h2M6,16h1M8,16h1M11,16h1M17,16h1M19,16h3M27,16h1M2,17h1M5,17h1M8,17h1M11,17h2M14,17h1M16,17h1M22,17h2M25,17h1M28,17h1M0,18h1M3,18h2M6,18h2M10,18h5M18,18h1M20,18h1M22,18h3M27,18h2M2,19h3M8,19h1M11,19h2M14,19h1M16,19h4M23,19h2M27,19h2M0,20h1M2,20h1M4,20h1M6,20h3M11,20h1M20,20h5M26,20h1M8,21h1M12,21h1M16,21h1M20,21h1M24,21h1M26,21h3M0,22h7M10,22h3M16,22h3M20,22h1M22,22h1M24,22h1M27,22h1M0,23h1M6,23h1M8,23h1M12,23h1M14,23h3M18,23h1M20,23h1M24,23h3M0,24h1M2,24h3M6,24h1M10,24h1M12,24h1M15,24h3M20,24h5M0,25h1M2,25h3M6,25h1M8,25h2M12,25h1M16,25h1M19,25h9M0,26h1M2,26h3M6,26h1M9,26h1M11,26h3M16,26h5M24,26h3M28,26h1M0,27h1M6,27h1M16,27h5M22,27h2M27,27h1M0,28h7M8,28h4M13,28h1M17,28h1M20,28h1M22,28h2M25,28h1M27,28h1"/></svg>
           </div>
         </div>
       </aside>
@@ -1800,6 +1858,15 @@
       }
       document.getElementById("kulup-sorumlusu").textContent =
         a.KulupSorumlusu || "Kadir KAVAL";
+      const takimAdiEl = document.getElementById("lichess-takim-adi");
+      if (takimAdiEl) {
+        takimAdiEl.textContent = a.LichessTakimAdi || "Makif Satranç SK";
+      }
+      const takimLinkEl = document.getElementById("lichess-takim-link");
+      if (takimLinkEl) {
+        const rawLink = a.LichessTakimLink || "https://lichess.org/team/makif-satranc-sk";
+        takimLinkEl.textContent = rawLink.replace(/^https?:\/\//i, "");
+      }
       document.getElementById("alt-bant-baslik").textContent =
         a.AltBantBaslik || "SATRANÇ DUYURULARI";
 
