@@ -12,7 +12,8 @@ Dış CDN, font veya harici görsel bağımlılığı **bulunmaz**; tüm satran�
 - **Turnuva Sonuçları / Puan Durumu:** İlk 10 oyuncu için altın/gümüş/bronz vurgulu canlı sıralama tablosu.
 - **Duyurular Slaytı & Kayan Bant:** Duyurular hem ana sahnede okunaklı kartlar halinde hem de alt kısımda akıcı kayan yazı bandı olarak gösterilir.
 - **Eğitici Kartlar & Açılışlar:** İsteğe bağlı FEN diyagramlı açılış/taktik kartları ve ustalardan sözler.
-- **Canlı Saat, Ders/Teneffüs Takibi ve Turnuva Geri Sayımı:** Sağ panelde anlık ders/teneffüs çubuğu, turnuvaya kalan süre, haftanın satranç lideri ve haftalık turnuva/kulüp saatleri.
+- **Canlı Saat ve Turnuva Geri Sayımı:** Sağ panelde canlı saat/tarih, yaklaşan turnuvaya kalan süre, haftanın satranç lideri ve haftalık turnuva/kulüp saatleri.
+- **Okunaklı Slayt Süreleri:** `Ayarlar` sekmesindeki `SlaytSuresiSn` değerine göre bulmacalar 1.4 kat (ör. 35 sn), bilgi kartları 1.2 kat (ör. 30 sn) ekranda kalır; istenirse `BulmacaSuresiSn` ve `BilgiSuresiSn` ile ayrı ayrı ayarlanabilir.
 - **Klavye Kısayolları:** `←` / `→` (slayt değiştir), `Boşluk` (duraklat/devam), `R` (veriyi hemen yenile).
 
 ---
