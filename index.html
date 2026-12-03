@@ -1678,8 +1678,19 @@
     function parseTargetDate(str) {
       if (!str) return null;
       const clean = String(str).trim();
-      // GG.AA.YYYY, GG/AA/YYYY veya GG-AA-YYYY (isteğe bağlı SS:DD) desteği
-      const trMatch = clean.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+      // YYYY-MM-DD HH:MM veya HH.MM desteği
+      const isoMatch = clean.match(/^(\d{4})[./-](\d{1,2})[./-](\d{1,2})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      if (isoMatch) {
+        return new Date(
+          Number(isoMatch[1]),
+          Number(isoMatch[2]) - 1,
+          Number(isoMatch[3]),
+          Number(isoMatch[4] || 9),
+          Number(isoMatch[5] || 0)
+        );
+      }
+      // GG.AA.YYYY, GG/AA/YYYY veya GG-AA-YYYY (isteğe bağlı SS:DD veya SS.DD) desteği
+      const trMatch = clean.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
       if (trMatch) {
         return new Date(
           Number(trMatch[3]),
@@ -1689,18 +1700,18 @@
           Number(trMatch[5] || 0)
         );
       }
-      // Türkçe ay adı desteği: örn. "25 Aralık 2026 10:00"
+      // Türkçe ay adı desteği: örn. "05 Aralık 2026 20:00" veya "05 Aralık 20.00"
       const aylar = {
         ocak: 0, subat: 1, şubat: 1, mart: 2, nisan: 3, mayis: 4, mayıs: 4,
         haziran: 5, temmuz: 6, agustos: 7, ağustos: 7, eylul: 8, eylül: 8,
         ekim: 9, kasim: 10, kasım: 10, aralik: 11, aralık: 11,
       };
-      const trNameMatch = clean.match(/^(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+      const trNameMatch = clean.match(/^(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)(?:\s+(\d{4}))?(?:\s+(\d{1,2})[:.](\d{2}))?/);
       if (trNameMatch) {
         const ayKey = trNameMatch[2].toLocaleLowerCase("tr-TR");
         if (aylar[ayKey] !== undefined) {
           return new Date(
-            Number(trNameMatch[3]),
+            Number(trNameMatch[3] || new Date().getFullYear()),
             aylar[ayKey],
             Number(trNameMatch[1]),
             Number(trNameMatch[4] || 9),
