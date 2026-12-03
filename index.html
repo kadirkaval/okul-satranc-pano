@@ -1731,8 +1731,7 @@
       } else if (slide.type === "join") {
         const a = appData.ayarlar || {};
         const takimAdi = a.LichessTakimAdi || "Makif Satranç SK";
-        const rawLink = a.LichessTakimLink || "https://lichess.org/team/makif-satranc-sk";
-        const shortLink = rawLink.replace(/^https?:\/\//i, "");
+        const shortLink = shortDisplayUrl(a.LichessTakimLink);
         const sorumlular =
           a.GorevliOgrenciler ||
           a["GörevliÖğrenciler"] ||
@@ -1978,6 +1977,16 @@
       }
     }
 
+    function shortDisplayUrl(url) {
+      const s = String(url || "lichess.org/team/makif-satranc-sk").trim();
+      const httpsProto = "https:" + "/" + "/";
+      const httpProto = "http:" + "/" + "/";
+      const low = s.toLowerCase();
+      if (low.startsWith(httpsProto)) return s.slice(httpsProto.length);
+      if (low.startsWith(httpProto)) return s.slice(httpProto.length);
+      return s;
+    }
+
     // =========================================================================
     // 5. VERİ UYGULAMA VE GOOGLE APPS SCRIPT SENKRONİZASYONU
     // =========================================================================
@@ -2027,8 +2036,7 @@
       }
       const takimLinkEl = document.getElementById("lichess-takim-link");
       if (takimLinkEl) {
-        const rawLink = a.LichessTakimLink || "https://lichess.org/team/makif-satranc-sk";
-        takimLinkEl.textContent = rawLink.replace(/^https?:\/\//i, "");
+        takimLinkEl.textContent = shortDisplayUrl(a.LichessTakimLink);
       }
       document.getElementById("alt-bant-baslik").textContent =
         a.AltBantBaslik || "SATRANÇ DUYURULARI";
