@@ -1735,7 +1735,7 @@
         const shortLink = rawLink.replace(/^https?:\/\//i, "");
         const sorumlular =
           a.GorevliOgrenciler ||
-          a.GörevliÖğrenciler ||
+          a["GörevliÖğrenciler"] ||
           a.OgrenciSorumlulari ||
           "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)";
         const qrSrc = document.getElementById("makif-qr-svg");
@@ -1916,11 +1916,11 @@
       }
       // Türkçe ay adı desteği: örn. "05 Aralık 2026 20:00" veya "05 Aralık 20.00"
       const aylar = {
-        ocak: 0, subat: 1, şubat: 1, mart: 2, nisan: 3, mayis: 4, mayıs: 4,
-        haziran: 5, temmuz: 6, agustos: 7, ağustos: 7, eylul: 8, eylül: 8,
-        ekim: 9, kasim: 10, kasım: 10, aralik: 11, aralık: 11,
+        ocak: 0, subat: 1, "şubat": 1, mart: 2, nisan: 3, mayis: 4, "mayıs": 4,
+        haziran: 5, temmuz: 6, agustos: 7, "ağustos": 7, eylul: 8, "eylül": 8,
+        ekim: 9, kasim: 10, "kasım": 10, aralik: 11, "aralık": 11,
       };
-      const trNameMatch = clean.match(/^(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)(?:\s+(\d{4}))?(?:\s+(\d{1,2})[:.](\d{2}))?/);
+      const trNameMatch = clean.match(/^(\d{1,2})\s+([^\s\d]+)(?:\s+(\d{4}))?(?:\s+(\d{1,2})[:.](\d{2}))?/);
       if (trNameMatch) {
         const ayKey = trNameMatch[2].toLocaleLowerCase("tr-TR");
         if (aylar[ayKey] !== undefined) {
@@ -1999,8 +1999,8 @@
       document.getElementById("sampiyon-notu").textContent = a.SampiyonNotu || "";
       const turnuvaSaatleri =
         a.HaftalikTurnuvaSaatleri ||
-        a.HaftalıkTurnuvaSaatleri ||
-        a.HaftalıkTunuvaSaatleri;
+        a["HaftalıkTurnuvaSaatleri"] ||
+        a["HaftalıkTunuvaSaatleri"];
       document.getElementById("kulup-saatleri-etiket").textContent = turnuvaSaatleri
         ? "Haftalık Turnuva Saatleri"
         : "Kulüp Çalışma Saatleri";
@@ -2010,7 +2010,7 @@
       if (ogrSorumluEl) {
         const rawOgr =
           a.GorevliOgrenciler ||
-          a.GörevliÖğrenciler ||
+          a["GörevliÖğrenciler"] ||
           a.OgrenciSorumlulari ||
           "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)";
         ogrSorumluEl.innerHTML = rawOgr
