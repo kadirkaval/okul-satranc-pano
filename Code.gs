@@ -1,17 +1,46 @@
 /**
  * Okul Satranç Panosu — Google Apps Script Arka Uç (MEB / FATİH Ağı Uyumlu)
  *
- * Kurulum:
- * 1. Google E-Tablonuzu açın -> Uzantılar -> Apps Script.
- * 2. Bu dosyayı Code.gs içine, index.html dosyasını da index.html olarak ekleyin.
- * 3. Dağıt -> Yeni dağıtım -> Web uygulaması -> Erişimi olanlar: "Herkes" seçip yayınlayın.
- * 4. Verilen https://script.google.com/macros/s/.../exec linkini okul TV'sinde tam ekran açın.
+ * Arayüzü (index.html) Google sunucuları üzerinden doğrudan GitHub reposundan çeker;
+ * okul TV'si sadece script.google.com ile konuşur (MEB/FATİH engeline takılmaz).
+ * Yani Apps Script tarafına index.html kopyalamanıza GEREK YOKTUR!
  */
 
 const FALLBACK_SHEET_ID = "1_CEFyDl1UIli1n576VcBwQyIrv1pTTTl0AreSL7Bqiw";
+const GITHUB_HTML_URL =
+  "https://raw.githubusercontent.com/kadirkaval/okul-satranc-pano/main/index.html";
+const HTML_CACHE_KEY = "PANO_HTML_V1";
 
-function doGet() {
-  return HtmlService.createHtmlOutputFromFile("index")
+function doGet(e) {
+  const forceRefresh = e && e.parameter && e.parameter.yenile === "1";
+  const cache = CacheService.getScriptCache();
+  let html = forceRefresh ? null : cache.get(HTML_CACHE_KEY);
+
+  if (!html) {
+    try {
+      const resp = UrlFetchApp.fetch(GITHUB_HTML_URL + "?t=" + Date.now(), {
+        muteHttpExceptions: true,
+      });
+      if (resp.getResponseCode() === 200) {
+        html = resp.getContentText("UTF-8");
+        if (html && html.length < 95000) {
+          cache.put(HTML_CACHE_KEY, html, 600); // 10 dk önbellek
+        }
+      }
+    } catch (err) {
+      Logger.log("GitHub HTML çekme hatası: " + err);
+    }
+  }
+
+  let output;
+  if (html) {
+    output = HtmlService.createHtmlOutput(html);
+  } else {
+    // Yedek: Apps Script içinde manuel index.html varsa onu aç
+    output = HtmlService.createHtmlOutputFromFile("index");
+  }
+
+  return output
     .setTitle("Okul Satranç Panosu")
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
@@ -32,13 +61,9 @@ function readSheetRows_(ss, sheetName) {
   return sheet.getRange(2, 1, lastRow - 1, lastCol).getDisplayValues();
 }
 
-/**
- * Ön yüzün (index.html) google.script.run.getPanoVerisi() ile çağırdığı ana veri fonksiyonu.
- */
 function getPanoVerisi() {
   const ss = getSpreadsheet_();
 
-  // 1. Ayarlar (Anahtar | Değer)
   const ayarlar = {};
   readSheetRows_(ss, "Ayarlar").forEach(function (row) {
     const key = (row[0] || "").trim();
@@ -46,7 +71,6 @@ function getPanoVerisi() {
     if (key) ayarlar[key] = val;
   });
 
-  // 2. Bulmacalar (Baslik | Gorev | Zorluk | FEN | Ipucu | Cozum | Aktif)
   const bulmacalar = readSheetRows_(ss, "Bulmacalar")
     .map(function (row) {
       return {
@@ -69,7 +93,6 @@ function getPanoVerisi() {
       return item.fen !== "" && !pasifMi;
     });
 
-  // 3. PuanDurumu (Sira | Oyuncu | Sinif | Oynanan | Galibiyet | Beraberlik | Maglubiyet | Puan)
   const puanDurumu = readSheetRows_(ss, "PuanDurumu")
     .map(function (row, idx) {
       return {
@@ -87,7 +110,6 @@ function getPanoVerisi() {
       return item.oyuncu !== "";
     });
 
-  // 4. Eslesmeler (Masa | Tur | Beyaz | Siyah | Sonuc | Saat)
   const eslesmeler = readSheetRows_(ss, "Eslesmeler")
     .map(function (row) {
       return {
@@ -103,7 +125,6 @@ function getPanoVerisi() {
       return item.beyaz !== "" || item.siyah !== "";
     });
 
-  // 5. BilgiKartlari (Kategori | Baslik | Aciklama | FEN)
   const bilgiKartlari = readSheetRows_(ss, "BilgiKartlari")
     .map(function (row) {
       return {
@@ -117,7 +138,6 @@ function getPanoVerisi() {
       return item.baslik !== "" && item.aciklama !== "";
     });
 
-  // 6. DersProgrami (Ders | Baslangic | Bitis)
   const dersProgrami = readSheetRows_(ss, "DersProgrami")
     .map(function (row) {
       return {
@@ -130,7 +150,6 @@ function getPanoVerisi() {
       return item.ders !== "" && item.baslangic !== "" && item.bitis !== "";
     });
 
-  // 7. Duyurular (Duyuru)
   const duyurular = readSheetRows_(ss, "Duyurular")
     .map(function (row) {
       return (row[0] || "").trim();
@@ -156,15 +175,19 @@ function getPanoVerisi() {
   };
 }
 
-/**
- * Google E-Tablo açıldığında üst menüye "Satranç Panosu" kısayolu ekler.
- */
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("♟️ Satranç Panosu")
+    .addItem("Arayüz Önbelleğini Temizle (GitHub Güncelle)", "onbellegiTemizle")
     .addItem("Eksik Sekmeleri Kontrol Et / Oluştur", "eksikSekmeleriOlustur")
-    .addItem("Yayınlama Adımları", "yardimGoster")
     .addToUi();
+}
+
+function onbellegiTemizle() {
+  CacheService.getScriptCache().remove(HTML_CACHE_KEY);
+  SpreadsheetApp.getUi().alert(
+    "Arayüz önbelleği temizlendi! TV ekranını yenilediğinizde GitHub'daki son tasarım yüklenecektir."
+  );
 }
 
 function eksikSekmeleriOlustur() {
@@ -195,19 +218,9 @@ function eksikSekmeleriOlustur() {
   });
 
   const ui = SpreadsheetApp.getUi();
-  if (eklenenler.length > 0) {
-    ui.alert("Oluşturulan sekmeler: " + eklenenler.join(", "));
-  } else {
-    ui.alert("Tüm sekmeler zaten mevcut!");
-  }
-}
-
-function yardimGoster() {
-  SpreadsheetApp.getUi().alert(
-    "Okul TV Yayınlama Adımları:\n\n" +
-      "1) Uzantılar -> Apps Script menüsünü açın.\n" +
-      "2) Sağ üstten Dağıt -> Yeni dağıtım -> Web uygulaması seçin.\n" +
-      "3) Yürütme: 'Ben', Erişim: 'Herkes' seçip Dağıt'a basın.\n" +
-      "4) Oluşan script.google.com/.../exec bağlantısını okul TV tarayıcısında F11 ile tam ekran açın."
+  ui.alert(
+    eklenenler.length > 0
+      ? "Oluşturulan sekmeler: " + eklenenler.join(", ")
+      : "Tüm sekmeler zaten mevcut!"
   );
 }

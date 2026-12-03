@@ -24,11 +24,11 @@ Dış CDN, font veya harici görsel bağımlılığı **bulunmaz**; tüm satran�
 Hazır şablon e-tablonuz (`kadirkvl@gmail.com` hesabında):
 - **Okul_Satranc_Panosu:** https://docs.google.com/spreadsheets/d/1_CEFyDl1UIli1n576VcBwQyIrv1pTTTl0AreSL7Bqiw/edit
 
-### 2. Apps Script Kodlarını Ekleyin
+### 2. Apps Script Kodunu Ekleyin (Sadece `Code.gs` Yeterli!)
+`index.html` dosyasını kopyalamanıza **gerek yoktur**; `Code.gs` arayüzü Google sunucuları üzerinden doğrudan GitHub'dan otomatik çeker (okul TV'si yine yalnızca `script.google.com` ile konuşur, MEB/FATİH filtresine takılmaz).
+
 1. E-tabloda üst menüden **Uzantılar → Apps Script** seçeneğini açın.
-2. Soldaki `Kod.gs` (`Code.gs`) dosyasının içindekileri silip bu repodaki [`Code.gs`](./Code.gs) dosyasını yapıştırın.
-3. Sol menüdeki **Dosyalar** yanındaki **`+`** simgesine tıklayın → **HTML** seçin → dosya adını **`index`** (`index.html`) yapın.
-4. Bu repodaki [`index.html`](./index.html) dosyasının tamamını yapıştırıp **Kaydet** (`Ctrl+S`) butonuna basın.
+2. Soldaki `Kod.gs` (`Code.gs`) dosyasının içindekileri silip bu repodaki [`Code.gs`](https://raw.githubusercontent.com/kadirkaval/okul-satranc-pano/main/Code.gs) kodunu yapıştırıp **Kaydet** (`Ctrl+S`) deyin.
 
 ### 3. Web Uygulaması Olarak Yayınlayın (FATİH Uyumlu Link)
 1. Sağ üstten **Dağıt → Yeni dağıtım** seçin.
@@ -39,7 +39,7 @@ Hazır şablon e-tablonuz (`kadirkvl@gmail.com` hesabında):
 4. **Dağıt** butonuna basın (ilk seferde Google izin onayı ister: *Gelişmiş → Projeye git (güvenli değil) → İzin ver*).
 5. Oluşan `https://script.google.com/macros/s/.../exec` bağlantısını okul TV'sinde tarayıcıda açıp **F11** ile tam ekran yapın.
 
-> E-tabloda yaptığınız değişiklikler **her 60 saniyede bir** TV ekranına otomatik yansır; yeniden dağıtım yapmanız gerekmez.
+> Hem e-tablo verileri (60 saniyede bir) hem de GitHub'daki tasarım güncellemeleri (10 dakikada bir veya `?yenile=1` ile anında) otomatik olarak TV'ye yansır.
 
 ---
 
