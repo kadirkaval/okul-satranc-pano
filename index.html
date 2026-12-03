@@ -1194,7 +1194,7 @@
         Hazirlayan: "Kadir KAVAL",
         KulupSorumlusu: "Kadir KAVAL",
         OgrenciSorumlulari: "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)",
-        BulmacaEposta: "964614@meb.k12.tr",
+        BulmacaEposta: "makifbilisim@gmail.com",
         BulmacayiBilenler: "",
         HaftalikTurnuvaSaatleri: "Cumartesi 20:00 - 21:30 (Online)",
         TurnuvaAdi: "Makif Seviye Turnuvası",
@@ -1476,7 +1476,7 @@
       if (slide.type === "puzzle") {
         const p = slide.data;
         const a = appData.ayarlar || {};
-        const bulmacaEposta = a.BulmacaEposta || a.OkulEposta || "964614@meb.k12.tr";
+        const bulmacaEposta = a.BulmacaEposta || a.OkulEposta || "makifbilisim@gmail.com";
         const turn = parseFenTurn(p.fen);
         const diffKey = (p.zorluk || "orta").toLowerCase();
         const diffClass = diffKey.includes("zor") ? "zor" : diffKey.includes("orta") ? "orta" : "kolay";
@@ -1570,7 +1570,7 @@
       } else if (slide.type === "solvers") {
         const items = (slide.data || []).slice(0, 8);
         const a = appData.ayarlar || {};
-        const bulmacaEposta = a.BulmacaEposta || a.OkulEposta || "964614@meb.k12.tr";
+        const bulmacaEposta = a.BulmacaEposta || a.OkulEposta || "makifbilisim@gmail.com";
         const sorumlular =
           a.OgrenciSorumlulari || "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)";
 
