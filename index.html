@@ -857,35 +857,34 @@
       flex-shrink: 0;
     }
 
-    /* Clock Card */
-    .clock-card {
-      text-align: center;
-      padding: clamp(7px, 1.3vh, 16px) 16px;
+    /* Weekly Leader / Champion Card (Top Right) */
+    .champ-card {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.2), rgba(24, 35, 61, 0.94) 55%, rgba(15, 23, 42, 0.98));
+      border: 1px solid var(--border-gold);
       border-top: 4px solid var(--gold);
+      padding: clamp(12px, 2vh, 22px) 18px;
+      gap: clamp(5px, 0.9vh, 10px);
     }
 
-    .clock-time {
-      font-size: clamp(1.75rem, min(3.9vw, 6.4vh), 4.4rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: 0.03em;
-      font-variant-numeric: tabular-nums;
-      color: #ffffff;
-    }
-
-    .clock-sec {
-      font-size: 0.45em;
+    .champ-label {
+      font-size: clamp(0.72rem, 1.2vh, 0.86rem);
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
       color: var(--gold-light);
-      vertical-align: super;
-      margin-left: 4px;
     }
 
-    .clock-date {
-      margin-top: clamp(2px, 0.55vh, 6px);
-      font-size: clamp(0.76rem, min(1.08vw, 1.85vh), 1.22rem);
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: capitalize;
+    .champ-name {
+      font-size: clamp(1.2rem, min(1.85vw, 3.1vh), 2rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.18;
+    }
+
+    .champ-note {
+      font-size: clamp(0.8rem, min(1.02vw, 1.7vh), 1.04rem);
+      color: #e2e8f0;
+      line-height: 1.38;
     }
 
     /* Tournament Countdown Card */
@@ -896,7 +895,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: clamp(7px, 1.2vh, 14px) 16px;
+      padding: clamp(9px, 1.5vh, 16px) 18px;
     }
 
     .countdown-left {
@@ -907,7 +906,7 @@
     }
 
     .card-eyebrow {
-      font-size: clamp(0.64rem, 1.1vh, 0.76rem);
+      font-size: clamp(0.68rem, 1.15vh, 0.8rem);
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -915,7 +914,7 @@
     }
 
     .countdown-title {
-      font-size: clamp(0.86rem, min(1.15vw, 1.9vh), 1.28rem);
+      font-size: clamp(0.9rem, min(1.2vw, 2vh), 1.32rem);
       font-weight: 800;
       color: #ffffff;
       line-height: 1.2;
@@ -925,7 +924,7 @@
     }
 
     .countdown-value {
-      font-size: clamp(0.95rem, min(1.3vw, 2.2vh), 1.45rem);
+      font-size: clamp(0.98rem, min(1.35vw, 2.3vh), 1.5rem);
       font-weight: 900;
       color: var(--gold-light);
       font-variant-numeric: tabular-nums;
@@ -934,63 +933,32 @@
       flex-shrink: 0;
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: clamp(5px, 0.8vh, 8px) 12px;
+      padding: clamp(6px, 0.9vh, 9px) 13px;
       border-radius: 10px;
     }
 
-    /* Club & Champion Card */
+    /* Club Info Card */
     .club-card {
       flex: 1 1 auto;
-      justify-content: space-evenly;
-      gap: clamp(6px, 1.1vh, 14px);
+      justify-content: center;
       border-top: 4px solid var(--emerald);
-      padding: clamp(8px, 1.4vh, 16px) 16px;
-    }
-
-    .champ-banner {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(180, 83, 9, 0.08));
-      border: 1px solid var(--border-gold);
-      border-radius: 11px;
-      padding: clamp(6px, 1.1vh, 13px) 13px;
-    }
-
-    .champ-label {
-      font-size: clamp(0.64rem, 1.05vh, 0.76rem);
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 2px;
-    }
-
-    .champ-name {
-      font-size: clamp(0.94rem, min(1.35vw, 2.25vh), 1.5rem);
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .champ-note {
-      font-size: clamp(0.72rem, min(0.92vw, 1.5vh), 0.94rem);
-      color: #cbd5e1;
-      margin-top: 2px;
-      line-height: 1.3;
+      padding: clamp(12px, 2vh, 20px) 18px;
     }
 
     .club-meta-list {
       display: flex;
       flex-direction: column;
-      gap: clamp(5px, 1vh, 12px);
+      gap: clamp(10px, 1.8vh, 18px);
     }
 
     .club-meta-row {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 3px;
     }
 
     .club-meta-row span {
-      font-size: clamp(0.64rem, 1.05vh, 0.74rem);
+      font-size: clamp(0.7rem, 1.15vh, 0.8rem);
       text-transform: uppercase;
       letter-spacing: 0.09em;
       color: var(--text-muted);
@@ -998,16 +966,16 @@
     }
 
     .club-meta-row strong {
-      font-size: clamp(0.8rem, min(1.02vw, 1.75vh), 1.1rem);
+      font-size: clamp(0.92rem, min(1.18vw, 2vh), 1.24rem);
       color: #f8fafc;
-      line-height: 1.28;
+      line-height: 1.32;
     }
 
     .club-meta-sub {
-      font-size: clamp(0.68rem, min(0.82vw, 1.35vh), 0.84rem);
+      font-size: clamp(0.76rem, min(0.92vw, 1.5vh), 0.92rem);
       color: #93c5fd;
-      line-height: 1.25;
-      margin-top: 1px;
+      line-height: 1.3;
+      margin-top: 2px;
     }
 
     /* ================= BOTTOM TICKER ================= */
@@ -1126,12 +1094,11 @@
 
       <!-- SAĞ BİLGİ PANELİ -->
       <aside class="right-panel">
-        <!-- Saat & Tarih -->
-        <div class="side-card clock-card">
-          <div class="clock-time">
-            <span id="saat-hm">00:00</span><span class="clock-sec" id="saat-sn">00</span>
-          </div>
-          <div class="clock-date" id="tarih-metni">Tarih yükleniyor...</div>
+        <!-- Haftanın Satranç Lideri -->
+        <div class="side-card champ-card">
+          <div class="champ-label">★ HAFTANIN SATRANÇ LİDERİ</div>
+          <div class="champ-name" id="sampiyon-adi">—</div>
+          <div class="champ-note" id="sampiyon-notu"></div>
         </div>
 
         <!-- Turnuva Geri Sayımı -->
@@ -1143,13 +1110,8 @@
           <div class="countdown-value" id="turnuva-geri-sayim">—</div>
         </div>
 
-        <!-- Haftanın Şampiyonu & Kulüp Bilgisi -->
+        <!-- Kulüp Bilgisi -->
         <div class="side-card club-card">
-          <div class="champ-banner">
-            <div class="champ-label">★ HAFTANIN SATRANÇ LİDERİ</div>
-            <div class="champ-name" id="sampiyon-adi">—</div>
-            <div class="champ-note" id="sampiyon-notu"></div>
-          </div>
           <div class="club-meta-list">
             <div class="club-meta-row">
               <span id="kulup-saatleri-etiket">Kulüp Çalışma Saatleri</span>
@@ -1733,18 +1695,6 @@
 
     function updateClockAndSchedule() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const ss = String(now.getSeconds()).padStart(2, "0");
-
-      document.getElementById("saat-hm").textContent = `${hh}:${mm}`;
-      document.getElementById("saat-sn").textContent = ss;
-      document.getElementById("tarih-metni").textContent = now.toLocaleDateString("tr-TR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        weekday: "long",
-      });
 
       // Turnuva geri sayımı
       const ayar = appData.ayarlar || {};
