@@ -1363,9 +1363,8 @@
       const puanlar = data.puanDurumu || [];
       const duyurular = data.duyurular || [];
       const bilgiler = data.bilgiKartlari || [];
-      const cozuculer = parseSolvers(data);
 
-      // Dengeli slayt sırası: Haftanın Bulmacası -> Turnuva Sonuçları -> Bulmacayı Bilenler -> Duyurular -> Satranç Bilgisi...
+      // Dengeli slayt sırası: Haftanın Bulmacası -> Turnuva Sonuçları -> Duyurular -> Satranç Bilgisi...
       let iIdx = 0;
 
       if (bulmacalar.length > 0) {
@@ -1374,7 +1373,6 @@
       if (puanlar.length > 0) {
         list.push({ type: "leaderboard", data: puanlar });
       }
-      list.push({ type: "solvers", data: cozuculer });
       if (duyurular.length > 0) {
         list.push({ type: "announcements", data: duyurular });
       }
@@ -1413,8 +1411,6 @@
 
       if (slide.type === "puzzle") {
         const p = slide.data;
-        const a = appData.ayarlar || {};
-        const bulmacaEposta = a.BulmacaEposta || a.OkulEposta || "makifbilisim@gmail.com";
         const turn = parseFenTurn(p.fen);
         const diffKey = (p.zorluk || "orta").toLowerCase();
         const diffClass = diffKey.includes("zor") ? "zor" : diffKey.includes("orta") ? "orta" : "kolay";
@@ -1452,12 +1448,9 @@
                      </div>`
                   : `<div class="solution-box hidden-answer">
                        <span class="solution-label">Cevabını Buldun mu?</span>
-                       <span class="solution-move" style="font-size:1.05rem;">E-Posta ile Gönder!</span>
+                       <span class="solution-move" style="font-size:1.05rem;">Kulüp Sorumlusuna İlet!</span>
                      </div>`
               }
-              <div class="puzzle-submit-note">
-                ✉️ Çözümünü ad-soyad ve sınıfınla birlikte <strong>${escapeHtml(bulmacaEposta)}</strong> adresine gönder — doğru bilenler panoda ilan edilir!
-              </div>
             </div>
           </div>
         `;
