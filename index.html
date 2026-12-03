@@ -1128,13 +1128,13 @@
               <strong id="kulup-saatleri">—</strong>
             </div>
             <div class="club-meta-row">
-              <span>Öğrenci Kulüp Sorumluları</span>
-              <strong id="ogrenci-sorumlulari">Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)</strong>
-              <small class="club-meta-sub">Katılmak için Lichess hesabı açıp bilgilerinizi iletin</small>
+              <span>Kulüp Sorumlusu</span>
+              <strong id="kulup-sorumlusu">—</strong>
             </div>
             <div class="club-meta-row">
-              <span>Kulüp Öğretmeni</span>
-              <strong id="kulup-sorumlusu">—</strong>
+              <span>Görevli Öğrenciler</span>
+              <strong id="ogrenci-sorumlulari">Eymen Ulutürk (12-ATP)<br />Hasan Hüseyin Çoşkun (12-ATP)</strong>
+              <small class="club-meta-sub">Katılmak için Lichess hesabı açıp bilgilerinizi iletin</small>
             </div>
           </div>
         </div>
@@ -1794,8 +1794,16 @@
         turnuvaSaatleri || a.KulupSaatleri || "Belirlenmedi";
       const ogrSorumluEl = document.getElementById("ogrenci-sorumlulari");
       if (ogrSorumluEl) {
-        ogrSorumluEl.textContent =
-          a.OgrenciSorumlulari || "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)";
+        const rawOgr =
+          a.GorevliOgrenciler ||
+          a.GörevliÖğrenciler ||
+          a.OgrenciSorumlulari ||
+          "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)";
+        ogrSorumluEl.innerHTML = rawOgr
+          .split(/[,;\n|]+/)
+          .map((s) => escapeHtml(s.trim()))
+          .filter(Boolean)
+          .join("<br />");
       }
       document.getElementById("kulup-sorumlusu").textContent =
         a.KulupSorumlusu || "Kadir KAVAL";
