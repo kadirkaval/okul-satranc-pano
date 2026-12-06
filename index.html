@@ -237,12 +237,6 @@
       border-color: rgba(168, 85, 247, 0.45);
     }
 
-    .slide-badge.solvers {
-      background: rgba(245, 158, 11, 0.22);
-      color: #fde68a;
-      border-color: rgba(245, 158, 11, 0.55);
-    }
-
     .stage-title {
       font-size: clamp(1.1rem, 1.7vw, 1.85rem);
       font-weight: 800;
@@ -663,140 +657,6 @@
     .announcement-card.featured .announcement-text {
       font-weight: 700;
       color: #ffffff;
-    }
-
-    /* ================= SOLVERS (BULMACAYI BİLENLER) SLIDE ================= */
-    .solvers-wrap {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(10px, 1.5vh, 16px);
-    }
-
-    .solvers-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-content: center;
-      gap: clamp(8px, 1.3vh, 14px);
-    }
-
-    .solver-card {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.85));
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 14px;
-      padding: clamp(10px, 1.5vh, 16px) 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .solver-medal {
-      width: clamp(34px, 4.6vh, 44px);
-      height: clamp(34px, 4.6vh, 44px);
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.22);
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(1.1rem, 1.5vw, 1.45rem);
-      flex-shrink: 0;
-    }
-
-    .solver-info {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .solver-name {
-      font-size: clamp(1rem, 1.3vw, 1.4rem);
-      font-weight: 800;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .solver-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: clamp(0.8rem, 0.95vw, 0.95rem);
-      color: #cbd5e1;
-    }
-
-    .solvers-empty {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: clamp(10px, 1.6vh, 18px);
-      padding: 12px 24px;
-    }
-
-    .solvers-empty-icon {
-      width: clamp(58px, 8.5vh, 76px);
-      height: clamp(58px, 8.5vh, 76px);
-      border-radius: 20px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid var(--border-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(1.9rem, 2.8vw, 2.6rem);
-    }
-
-    .solvers-empty-title {
-      font-size: clamp(1.3rem, 2.05vw, 2.2rem);
-      font-weight: 900;
-      color: var(--gold-light);
-    }
-
-    .solvers-empty-desc {
-      max-width: 88%;
-      font-size: clamp(1rem, 1.35vw, 1.45rem);
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-
-    .solvers-email-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: clamp(9px, 1.3vh, 13px) 22px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.18);
-      border: 1px solid rgba(59, 130, 246, 0.5);
-      color: #ffffff;
-      font-size: clamp(1rem, 1.35vw, 1.45rem);
-      font-weight: 800;
-    }
-
-    .solvers-footer {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--blue);
-      border-radius: 12px;
-      padding: clamp(9px, 1.3vh, 14px) 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      font-size: clamp(0.86rem, 1.05vw, 1.1rem);
-      color: #e2e8f0;
-    }
-
-    .solvers-footer strong {
-      color: var(--gold-light);
     }
 
     /* ================= INFO / OPENING SLIDE ================= */
@@ -1329,7 +1189,6 @@
         KulupSorumlusu: "Kadir KAVAL",
         OgrenciSorumlulari: "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)",
         BulmacaEposta: "makifbilisim@gmail.com",
-        BulmacayiBilenler: "",
         HaftalikTurnuvaSaatleri: "Cumartesi 20:00 - 21:30 (Online)",
         TurnuvaAdi: "MAKİF Satranç Ligi — 1. Hafta",
         YeniTurnuvaAdi: "MAKİF Satranç Ligi — 2. Hafta",
@@ -1496,38 +1355,6 @@
     let isPaused = false;
     let solutionRevealed = false;
 
-    function parseSolvers(data) {
-      if (Array.isArray(data.bulmacaCozuculeri) && data.bulmacaCozuculeri.length > 0) {
-        return data.bulmacaCozuculeri;
-      }
-      const a = data.ayarlar || {};
-      const raw = (a.BulmacayiBilenler || a.BulmacaCozuculeri || "").trim();
-      if (!raw) return [];
-      const sep = raw.includes("|") ? "|" : raw.includes("\n") ? "\n" : raw.includes(";") ? ";" : ",";
-      return raw
-        .split(sep)
-        .map((entry) => entry.trim())
-        .filter(Boolean)
-        .map((entry) => {
-          let left = entry;
-          let bulmaca = "";
-          const dashIdx = entry.indexOf("—");
-          if (dashIdx !== -1) {
-            left = entry.slice(0, dashIdx).trim();
-            bulmaca = entry.slice(dashIdx + 1).trim();
-          }
-          let ogrenci = left;
-          let sinif = "";
-          const m = left.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
-          if (m) {
-            ogrenci = m[1].trim();
-            sinif = m[2].trim();
-          }
-          return { ogrenci, sinif, bulmaca };
-        })
-        .filter((s) => s.ogrenci);
-    }
-
     function buildSlides(data) {
       const list = [];
       // Haftalık 1 aktif bulmaca (Bulmacalar sekmesinde Aktif = EVET olan ilk bulmaca)
@@ -1671,63 +1498,6 @@
             </table>
           </div>
         `;
-      } else if (slide.type === "solvers") {
-        const items = (slide.data || []).slice(0, 8);
-        const a = appData.ayarlar || {};
-        const bulmacaEposta = a.BulmacaEposta || a.OkulEposta || "makifbilisim@gmail.com";
-        const sorumlular =
-          a.OgrenciSorumlulari || "Eymen Ulutürk (12-ATP), Hasan Hüseyin Çoşkun (12-ATP)";
-
-        badgeEl.className = "slide-badge solvers";
-        badgeEl.textContent = "🏅 BULMACAYI BİLENLER";
-        titleEl.textContent =
-          items.length > 0 ? "Doğru Cevap Veren Öğrencilerimiz" : "Haftanın Bulmacası — Cevap Gönder & İlan Edil!";
-
-        if (items.length > 0) {
-          bodyEl.innerHTML = `
-            <div class="solvers-wrap">
-              <div class="solvers-grid">
-                ${items
-                  .map(
-                    (s) => `
-                      <div class="solver-card">
-                        <div class="solver-medal">★</div>
-                        <div class="solver-info">
-                          <div class="solver-name">${escapeHtml(s.ogrenci)}</div>
-                          <div class="solver-meta">
-                            ${s.sinif ? `<span class="class-tag">${escapeHtml(s.sinif)}</span>` : ""}
-                            ${s.bulmaca ? `<span>${escapeHtml(s.bulmaca)}</span>` : "<span>Doğru Çözüm</span>"}
-                          </div>
-                        </div>
-                      </div>
-                    `
-                  )
-                  .join("")}
-              </div>
-              <div class="solvers-footer">
-                <span>✉️ Sen de çözümünü ad-soyad ve sınıfınla gönder: <strong>${escapeHtml(bulmacaEposta)}</strong></span>
-                <span>♟ Katılım (Lichess): <strong>${escapeHtml(sorumlular)}</strong></span>
-              </div>
-            </div>
-          `;
-        } else {
-          bodyEl.innerHTML = `
-            <div class="solvers-wrap">
-              <div class="solvers-empty">
-                <div class="solvers-empty-icon">🏅</div>
-                <div class="solvers-empty-title">İlk Doğru Cevap Senden Olsun!</div>
-                <div class="solvers-empty-desc">
-                  Haftanın satranç bulmacasının çözümünü <strong>ad-soyad</strong> ve <strong>sınıf</strong> bilginle birlikte okul e-posta adresine gönder; doğru bilen öğrencilerimiz bu panoda ilan edilecektir.
-                </div>
-                <div class="solvers-email-pill">✉️ ${escapeHtml(bulmacaEposta)}</div>
-              </div>
-              <div class="solvers-footer">
-                <span>♟ Kulübe ve turnuvalara katılmak için <strong>Lichess</strong> hesabı açıp bilgilerini ilet:</span>
-                <strong>${escapeHtml(sorumlular)}</strong>
-              </div>
-            </div>
-          `;
-        }
       } else if (slide.type === "join") {
         const a = appData.ayarlar || {};
         const takimAdi = a.LichessTakimAdi || "Makif Satranç SK";
